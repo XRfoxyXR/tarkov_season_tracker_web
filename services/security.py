@@ -291,7 +291,7 @@ def set_security_headers(response: Response):
             "object-src 'none'; "
             "frame-ancestors 'none'; "
             "form-action 'self'; "
-            "img-src 'none'"
+            "img-src https://xrfoxyxr.ru/file/xrlogo.png"
         ),
 
         # запрет определения альтернативного MIME-типа

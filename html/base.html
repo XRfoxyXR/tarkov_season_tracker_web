@@ -20,7 +20,7 @@
     <!-- Общие стили -->
     <link
         rel="stylesheet"
-        href="{{ url_for('css', path='base.css').path }}"
+        href="{{ url_for('css', path='base.css').path }}?v=footer-1"
     >
 
     <!-- Дополнительные стили страниц -->
@@ -147,9 +147,7 @@
 
         <div class="footer-inner">
 
-            <span>
-                © XRfoxyXR
-            </span>
+            <a class="footer-brand" href="https://xrfoxyxr.ru/">© XRfoxyXR</a>
 
             <span>
                 Неофициальный трекер Escape from Tarkov

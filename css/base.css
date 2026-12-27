@@ -416,6 +416,21 @@ hr {
     font-size: 13px;
 }
 
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+/* Логотип загружается с главного сайта */
+.footer-brand::before {
+    content: "";
+    flex: none;
+    width: 32px;
+    height: 32px;
+    background: url("https://xrfoxyxr.ru/file/xrlogo.png") center / contain no-repeat;
+}
+
 .footer a {
     transition: color var(--transition);
 }
