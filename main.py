@@ -46,7 +46,7 @@ if not ALLOWED_HOSTS or "*" in ALLOWED_HOSTS:
 
 
 # каталоги статических файлов
-STATIC_PATHS = ("/css/", "/js/")
+STATIC_PATHS = ("/css/", "/js/", "/files/")
 
 
 app = FastAPI(
@@ -89,6 +89,7 @@ app.include_router(admin_router)
 # подключение статических файлов: CSS и JavaScript
 app.mount("/css", StaticFiles(directory=BASE_DIR / "css"), name="css")
 app.mount("/js", StaticFiles(directory=BASE_DIR / "js"), name="js")
+app.mount("/files", StaticFiles(directory=BASE_DIR / "files"), name="files")
 
 
 # подключение каталога с HTML страницами

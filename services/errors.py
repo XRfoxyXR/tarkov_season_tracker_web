@@ -121,6 +121,7 @@ def error_response(
             (
                 "/css/",
                 "/js/",
+                "/files/",
             )
         )
     )

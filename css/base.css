@@ -331,6 +331,14 @@ hr {
     min-width: 0;
 }
 
+.topbar-brand::before {
+    content: "";
+    flex: none;
+    width: 42px;
+    height: 42px;
+    background: url("/files/fox-96.png") center / contain no-repeat;
+}
+
 .topbar-title {
     color: var(--text);
 
@@ -1033,6 +1041,11 @@ input[type="radio"] {
         padding: 0 var(--spacing-md);
     }
 
+    .topbar-brand::before {
+        width: 32px;
+        height: 32px;
+    }
+
     .topbar-title {
         font-size: 15px;
     }
@@ -1083,6 +1096,8 @@ input[type="radio"] {
 @media (max-width: 480px) {
 
     .topbar-inner {
+        flex-wrap: wrap;
+        padding-block: var(--spacing-sm);
         gap: var(--spacing-sm);
     }
 
@@ -1133,3 +1148,4 @@ input[type="radio"] {
         scroll-behavior: auto !important;
     }
 }
+

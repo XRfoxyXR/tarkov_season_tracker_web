@@ -14,13 +14,18 @@
         {% block title %}Tarkov Season Tracker{% endblock %}
     </title>
 
+    <!-- Значок вкладки браузера -->
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('files', path='fox-16.png').path }}">
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('files', path='fox-32.png').path }}">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ url_for('files', path='fox-48.png').path }}">
+
     <!-- Применение сохранённой темы до отображения страницы -->
     <script src="{{ url_for('js', path='base.js').path }}"></script>
 
     <!-- Общие стили -->
     <link
         rel="stylesheet"
-        href="{{ url_for('css', path='base.css').path }}?v=footer-1"
+        href="{{ url_for('css', path='base.css').path }}?v=fox-2"
     >
 
     <!-- Дополнительные стили страниц -->
@@ -164,3 +169,4 @@
 </body>
 
 </html>
+
