@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    {{ code }} — {{ title }} | Tarkov Season Tracker
+{% endblock %}
+
+
+{% block styles %}
+    <link
+        rel="stylesheet"
+        href="{{ url_for('css', path='error.css').path }}"
+    >
+{% endblock %}
+
+
+{% block content %}
+
+<div class="error-page">
+
+    <section class="card error-card">
+
+
+        <!-- Код ошибки -->
+
+        <div class="error-code">
+            {{ code }}
+        </div>
+
+
+        <!-- Заголовок -->
+
+        <h1 class="error-title">
+            {{ title }}
+        </h1>
+
+
+        <!-- Описание ошибки -->
+
+        <p class="error-description">
+            {{ message }}
+        </p>
+
+
+        <!-- Предупреждение при ошибке сохранения -->
+
+        {% if check_changes %}
+
+            <div class="notification notification-warning">
+
+                Перед повторной отправкой проверьте,
+                сохранились ли изменения.
+
+            </div>
+
+        {% endif %}
+
+
+        <!-- Навигация -->
+
+        <div class="error-actions">
+
+            <a
+                href="/"
+                class="button button-primary"
+            >
+                Вернуться к трекеру
+            </a>
+
+
+            {% if code == 401 or request.url.path.startswith("/auth/") %}
+
+                <a
+                    href="/login"
+                    class="button button-secondary"
+                >
+                    Перейти ко входу
+                </a>
+
+            {% elif admin_page %}
+
+                <a
+                    href="/admin"
+                    class="button button-secondary"
+                >
+                    Панель управления
+                </a>
+
+            {% endif %}
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}

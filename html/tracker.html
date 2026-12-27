@@ -1,0 +1,790 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+    Трекер — Tarkov Season Tracker
+{% endblock %}
+
+
+{% block styles %}
+    <link
+        rel="stylesheet"
+        href="{{ url_for('css', path='tracker.css').path }}"
+    >
+{% endblock %}
+
+
+{% block content %}
+
+<div
+    class="tracker-page"
+    id="tracker"
+    data-season-id="{{ season_id or '' }}"
+>
+
+    <!-- Заголовок страницы -->
+
+    <div class="page-header">
+
+        <div>
+
+            <h1>Трекер сезона</h1>
+
+            <p class="text-muted">
+                Отслеживание документов и приобретённых предметов
+            </p>
+
+        </div>
+
+        {% if seasons %}
+
+            <form
+                method="get"
+                action="/"
+                class="season-select-form"
+                id="season-form"
+            >
+
+                <label
+                    for="season-select"
+                    class="visually-hidden"
+                >
+                    Выбор сезона
+                </label>
+
+                <select
+                    id="season-select"
+                    name="season_id"
+                    class="form-control"
+                    required
+                >
+
+                    <option value="">
+                        Выберите сезон
+                    </option>
+
+                    {% for season in seasons %}
+
+                        <option
+                            value="{{ season.id }}"
+                            {% if season.id == season_id %}
+                                selected
+                            {% endif %}
+                        >
+                            {{ season.name }}
+                        </option>
+
+                    {% endfor %}
+
+                </select>
+
+                <button
+                    type="submit"
+                    class="button button-primary"
+                    id="season-submit"
+                >
+                    Открыть
+                </button>
+
+            </form>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- Отсутствие сезонов -->
+
+    {% if not seasons %}
+
+        <div class="card empty-state">
+
+            <h2>Сезоны пока недоступны</h2>
+
+            <p class="text-muted">
+                Информация о сезонах ещё не добавлена.
+            </p>
+
+        </div>
+
+
+    <!-- Сезон не выбран -->
+
+    {% elif not tracker %}
+
+        <div class="card empty-state">
+
+            <h2>Выберите сезон</h2>
+
+            <p class="text-muted">
+                Выберите сезон для просмотра необходимых
+                документов и отслеживания прогресса.
+            </p>
+
+        </div>
+
+
+    <!-- Выбранный сезон -->
+
+    {% else %}
+
+        <!-- Предупреждение об отключённом JavaScript -->
+
+        <noscript>
+
+            <div class="notification notification-warning">
+                Для сохранения прогресса и работы счётчиков
+                необходимо включить JavaScript.
+            </div>
+
+        </noscript>
+
+
+        <!-- Ошибка локального хранилища -->
+
+        <div
+            class="notification notification-warning"
+            id="storage-warning"
+            role="alert"
+            hidden
+        >
+            Не удалось сохранить прогресс в браузере.
+            Изменения могут быть потеряны после перезагрузки страницы.
+        </div>
+
+
+        <!-- Общая статистика сезона -->
+
+        <section
+            class="tracker-statistics"
+            aria-label="Статистика сезона"
+        >
+
+            <div class="card tracker-statistic">
+
+                <span class="text-muted">
+                    Всего документов
+                </span>
+
+                <strong id="total-required">
+                    {{ tracker.summary.total }}
+                </strong>
+
+            </div>
+
+
+            <div class="card tracker-statistic">
+
+                <span class="text-muted">
+                    Потрачено
+                </span>
+
+                <strong
+                    class="text-info"
+                    id="total-spent"
+                >
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="card tracker-statistic">
+
+                <span class="text-muted">
+                    В схроне
+                </span>
+
+                <strong
+                    class="text-accent"
+                    id="total-stash"
+                >
+                    0
+                </strong>
+
+            </div>
+
+
+            <div class="card tracker-statistic">
+
+                <span class="text-muted">
+                    Осталось найти
+                </span>
+
+                <strong
+                    class="text-warning"
+                    id="total-remaining"
+                >
+                    {{ tracker.summary.total }}
+                </strong>
+
+            </div>
+
+        </section>
+
+
+        <!-- Общий прогресс -->
+
+        <section class="card tracker-progress">
+
+            <div class="card-header">
+
+                <h2>Прогресс сезона</h2>
+
+                <span
+                    class="tracker-progress-percent text-accent"
+                    id="season-percent"
+                >
+                    0%
+                </span>
+
+            </div>
+
+            <div class="card-body">
+
+                <progress
+                    class="progress"
+                    id="season-progress"
+                    value="0"
+                    max="100"
+                    aria-label="Прогресс сезона"
+                ></progress>
+
+                <div class="tracker-progress-details">
+
+                    <span class="text-muted">
+
+                        Документы
+
+                        <strong id="season-documents">
+                            0 / {{ tracker.summary.total }}
+                        </strong>
+
+                    </span>
+
+                    <span class="text-muted">
+
+                        Предметы
+
+                        <strong id="season-items">
+                            0 / {{ tracker.summary.items_count }}
+                        </strong>
+
+                    </span>
+
+                    <span class="text-muted">
+
+                        Страницы
+
+                        <strong id="season-pages">
+                            0 / {{ tracker.summary.pages_count }}
+                        </strong>
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- Таблица документов -->
+
+        <section class="card tracker-documents">
+
+            <div class="card-header">
+
+                <h2>Документы</h2>
+
+                <span class="status status-neutral">
+                    {{ tracker.documents | length }}
+                </span>
+
+            </div>
+
+            {% if tracker.documents %}
+
+                <div class="table-wrapper">
+
+                    <table class="data-table documents-table">
+
+                        <thead>
+
+                            <tr>
+                                <th scope="col">
+                                    Документ
+                                </th>
+
+                                <th scope="col" class="text-center">
+                                    Всего
+                                </th>
+
+                                <th scope="col" class="text-center">
+                                    Потрачено
+                                </th>
+
+                                <th scope="col" class="text-center">
+                                    В схроне
+                                </th>
+
+                                <th scope="col" class="text-center">
+                                    Осталось
+                                </th>
+
+                                <th scope="col" class="text-center">
+                                    Прогресс
+                                </th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody>
+
+                            {% for document in tracker.documents %}
+
+                                <tr
+                                    class="document-row"
+                                    data-document-id="{{ document.id }}"
+                                    data-required="{{ document.required }}"
+                                >
+
+                                    <!-- Название документа -->
+
+                                    <th scope="row">
+
+                                        <div class="document-name">
+
+                                            <span>
+                                                {{ document.name }}
+                                            </span>
+
+                                        </div>
+
+                                    </th>
+
+
+                                    <!-- Всего требуется -->
+
+                                    <td
+                                        class="text-center document-required"
+                                        data-label="Всего"
+                                    >
+                                        {{ document.required }}
+                                    </td>
+
+
+                                    <!-- Потрачено на предметы -->
+
+                                    <td
+                                        class="text-center text-info document-spent"
+                                        data-label="Потрачено"
+                                    >
+                                        0
+                                    </td>
+
+
+                                    <!-- Количество в схроне -->
+
+                                    <td
+                                        class="text-center"
+                                        data-label="В схроне"
+                                    >
+
+                                        <div class="document-counter">
+
+                                            <button
+                                                type="button"
+                                                class="counter-button counter-minus"
+                                                aria-label="Уменьшить количество: {{ document.name }}"
+                                                disabled
+                                            >
+                                                −
+                                            </button>
+
+                                            <input
+                                                type="number"
+                                                class="form-control counter-input"
+                                                value="0"
+                                                min="0"
+                                                max="2147483647"
+                                                step="1"
+                                                inputmode="numeric"
+                                                autocomplete="off"
+                                                aria-label="В схроне: {{ document.name }}"
+                                                disabled
+                                            >
+
+                                            <button
+                                                type="button"
+                                                class="counter-button counter-plus"
+                                                aria-label="Увеличить количество: {{ document.name }}"
+                                                disabled
+                                            >
+                                                +
+                                            </button>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- Осталось найти -->
+
+                                    <td
+                                        class="text-center document-remaining text-warning"
+                                        data-label="Осталось"
+                                    >
+                                        {{ document.required }}
+                                    </td>
+
+
+                                    <!-- Прогресс документа -->
+
+                                    <td
+                                        class="document-progress-cell"
+                                        data-label="Прогресс"
+                                    >
+
+                                        <div class="document-progress">
+
+                                            <progress
+                                                class="progress"
+                                                value="0"
+                                                max="100"
+                                                aria-label="Прогресс: {{ document.name }}"
+                                            ></progress>
+
+                                            <span class="document-percent">
+                                                0%
+                                            </span>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <!-- Подсказка по счётчикам -->
+
+                <div class="card-footer">
+
+                    <p class="form-hint">
+                        Указывайте фактическое количество документов
+                        в схроне. Отметки приобретённых предметов
+                        не изменяют содержимое схрона.
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <div class="empty-state">
+                    Документы ещё не добавлены.
+                </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- Предметы сезона -->
+
+        <section class="tracker-items">
+
+            <div class="tracker-section-header">
+
+                <h2>Предметы сезона</h2>
+
+                <div class="tracker-section-actions">
+
+                    <button
+                        type="button"
+                        class="button button-secondary button-small"
+                        id="expand-pages"
+                        hidden
+                    >
+                        Развернуть все
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-secondary button-small"
+                        id="collapse-pages"
+                        hidden
+                    >
+                        Свернуть все
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            {% for page in tracker.pages %}
+
+                <details
+                    class="card tracker-page-card"
+                    data-page-id="{{ page.id }}"
+                >
+
+                    <!-- Заголовок страницы -->
+
+                    <summary class="tracker-page-summary">
+
+                        <span class="tracker-page-title">
+                            Страница {{ page.number }}
+                        </span>
+
+                        <span class="tracker-page-info">
+
+                            <span
+                                class="status status-neutral page-item-count"
+                            >
+                                0 / {{ page["items"] | length }}
+                            </span>
+
+                            <span
+                                class="status status-info page-document-count"
+                            >
+                                Документов: {{ page.total }}
+                            </span>
+
+                        </span>
+
+                    </summary>
+
+
+                    <div class="card-body">
+
+                        {% if page["items"] %}
+
+                            <!-- Управление страницей -->
+
+                            <div class="page-controls">
+
+                                <label class="tracker-checkbox">
+
+                                    <input
+                                        type="checkbox"
+                                        class="page-checkbox"
+                                        disabled
+                                    >
+
+                                    <span>
+                                        Отметить все предметы
+                                    </span>
+
+                                </label>
+
+                                <span class="text-muted page-progress-label">
+                                    0%
+                                </span>
+
+                            </div>
+
+
+                            <!-- Прогресс страницы -->
+
+                            <progress
+                                class="progress page-progress"
+                                value="0"
+                                max="100"
+                                aria-label="Прогресс страницы {{ page.number }}"
+                            ></progress>
+
+
+                            <!-- Список предметов -->
+
+                            <div class="tracker-item-list">
+
+                                {% for item in page["items"] %}
+
+                                    <div
+                                        class="tracker-item"
+                                        data-item-id="{{ item.id }}"
+                                        data-item-total="{{ item.total }}"
+                                    >
+
+                                        <!-- Название предмета -->
+
+                                        <label class="tracker-checkbox">
+
+                                            <input
+                                                type="checkbox"
+                                                class="item-checkbox"
+                                                disabled
+                                            >
+
+                                            <span class="tracker-item-name">
+                                                {{ item.name }}
+                                            </span>
+
+                                        </label>
+
+
+                                        <!-- Стоимость предмета -->
+
+                                        <div class="tracker-item-cost">
+
+                                            {% for cost in item.documents %}
+
+                                                {% set document = tracker.documents
+                                                    | selectattr(
+                                                        "id",
+                                                        "equalto",
+                                                        cost.document_id
+                                                    )
+                                                    | first
+                                                %}
+
+                                                {% if document %}
+
+                                                    <span
+                                                        class="item-document"
+                                                        data-document-id="{{ cost.document_id }}"
+                                                        data-quantity="{{ cost.quantity }}"
+                                                    >
+
+                                                        <span class="item-document-name">
+                                                            {{ document.name }}
+                                                        </span>
+
+                                                        <strong>
+                                                            × {{ cost.quantity }}
+                                                        </strong>
+
+                                                    </span>
+
+                                                {% endif %}
+
+                                            {% else %}
+
+                                                <span class="text-muted">
+                                                    Стоимость не указана
+                                                </span>
+
+                                            {% endfor %}
+
+                                        </div>
+
+                                    </div>
+
+                                {% endfor %}
+
+                            </div>
+
+
+                            <!-- Стоимость страницы -->
+
+                            <div class="page-total">
+
+                                <span class="text-muted">
+                                    Всего документов на странице
+                                </span>
+
+                                <strong class="text-accent">
+                                    {{ page.total }}
+                                </strong>
+
+                            </div>
+
+                        {% else %}
+
+                            <div class="empty-state">
+                                Предметы ещё не добавлены.
+                            </div>
+
+                        {% endif %}
+
+                    </div>
+
+                </details>
+
+            {% else %}
+
+                <div class="card empty-state">
+                    Страницы сезона ещё не добавлены.
+                </div>
+
+            {% endfor %}
+
+        </section>
+
+
+        <!-- Управление локальным прогрессом -->
+
+        <section class="card tracker-settings">
+
+            <div class="card-header">
+                <h2>Управление прогрессом</h2>
+            </div>
+
+            <div class="card-body">
+
+                <p class="text-muted">
+                    Прогресс сохраняется в текущем браузере
+                    отдельно для каждого сезона.
+                    Очистка данных сайта приведёт к его удалению.
+                </p>
+
+                <div class="tracker-settings-actions">
+
+                    <button
+                        type="button"
+                        class="button button-secondary"
+                        id="reset-stash"
+                        disabled
+                    >
+                        Очистить схрон
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-secondary"
+                        id="reset-items"
+                        disabled
+                    >
+                        Снять отметки предметов
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-danger"
+                        id="reset-progress"
+                        disabled
+                    >
+                        Сбросить прогресс сезона
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    {% endif %}
+
+</div>
+
+{% endblock %}
+
+
+{% block scripts %}
+
+    <script
+        src="{{ url_for('js', path='tracker.js').path }}"
+        defer
+    ></script>
+
+{% endblock %}

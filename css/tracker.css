@@ -1,0 +1,1309 @@
+/* ==========================================
+   Основная страница трекера
+   ========================================== */
+
+.tracker-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+.tracker-page .card {
+    min-width: 0;
+}
+
+.tracker-page .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.tracker-page .card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Заголовок страницы
+   ========================================== */
+
+.tracker-page .page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+
+    margin-bottom: 0;
+}
+
+.tracker-page .page-header h1 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.tracker-page .page-header p {
+    margin: 0;
+}
+
+
+/* ==========================================
+   Выбор сезона
+   ========================================== */
+
+.season-select-form {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.season-select-form .form-control {
+    min-width: 200px;
+    min-height: 42px;
+}
+
+.season-select-form .button {
+    min-height: 42px;
+    flex-shrink: 0;
+}
+
+
+/* ==========================================
+   Общая статистика
+   ========================================== */
+
+.tracker-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+.tracker-statistic {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-lg);
+}
+
+.tracker-statistic span {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.tracker-statistic strong {
+    font-size: 32px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Общий прогресс сезона
+   ========================================== */
+
+.tracker-progress .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.tracker-progress-percent {
+    font-size: 22px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.tracker-progress .progress {
+    display: block;
+    width: 100%;
+    height: 12px;
+}
+
+.tracker-progress-details {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+
+    font-size: 14px;
+}
+
+.tracker-progress-details > span {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+}
+
+.tracker-progress-details strong {
+    color: var(--text);
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   Таблица документов
+   ========================================== */
+
+.documents-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.documents-table th,
+.documents-table td {
+    padding: 7px var(--spacing-md);
+    vertical-align: middle;
+}
+
+.documents-table thead th {
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.documents-table tbody th {
+    text-align: left;
+    font-weight: 500;
+}
+
+.documents-table tbody td {
+    font-size: 16px;
+    font-variant-numeric: tabular-nums;
+}
+
+.documents-table tbody tr {
+    transition: background-color var(--transition);
+}
+
+.documents-table tbody tr:hover {
+    background: var(--surface-hover);
+}
+
+.documents-table tbody tr:focus-within {
+    background: var(--surface-hover);
+}
+
+.documents-table tbody tr:last-child > * {
+    border-bottom: none;
+}
+
+
+/* ==========================================
+   Название документа
+   ========================================== */
+
+.document-name {
+    min-width: 220px;
+
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.document-name > span {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Количество документов
+   ========================================== */
+
+.document-required {
+    min-width: 80px;
+    color: var(--text-secondary);
+}
+
+.document-spent {
+    min-width: 100px;
+}
+
+.document-remaining {
+    min-width: 100px;
+
+    font-size: 19px !important;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Счётчик документов
+   ========================================== */
+
+.document-counter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-xs);
+
+    white-space: nowrap;
+}
+
+
+/* Кнопки увеличения и уменьшения */
+
+.counter-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 38px;
+    height: 38px;
+
+    padding: 0;
+
+    background: var(--surface-secondary);
+    color: var(--text);
+
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius);
+
+    font-family: var(--font-family);
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 1;
+
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.counter-button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* Кнопка увеличения */
+
+.counter-plus:hover:not(:disabled) {
+    background: var(--success-background);
+    border-color: var(--success);
+    color: var(--success);
+}
+
+
+/* Кнопка уменьшения */
+
+.counter-minus:hover:not(:disabled) {
+    background: var(--danger-background);
+    border-color: var(--danger);
+    color: var(--danger);
+}
+
+
+/* Нажатие на кнопку */
+
+.counter-button:active:not(:disabled) {
+    transform: scale(0.94);
+}
+
+
+/* Недоступные кнопки */
+
+.counter-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   Ручной ввод количества
+   ========================================== */
+
+.document-counter .counter-input {
+    width: 72px;
+    min-width: 0;
+    height: 38px;
+
+    padding: 4px;
+
+    text-align: center;
+    font-family: var(--font-monospace);
+    font-size: 16px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+.counter-input::-webkit-inner-spin-button,
+.counter-input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.counter-input:focus {
+    background: var(--accent-background);
+    border-color: var(--accent);
+}
+
+.counter-input:invalid {
+    border-color: var(--danger);
+}
+
+
+/* ==========================================
+   Прогресс отдельного документа
+   ========================================== */
+
+.document-progress-cell {
+    min-width: 180px;
+}
+
+.document-progress {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+}
+
+.document-progress .progress {
+    flex: 1;
+    min-width: 70px;
+    height: 8px;
+}
+
+.document-percent {
+    min-width: 48px;
+
+    color: var(--text-secondary);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   Полностью собранный документ
+   ========================================== */
+
+.documents-table .document-row.completed {
+    background: var(--success-background);
+}
+
+.documents-table .document-row.completed:hover {
+    background: var(--surface-hover);
+}
+
+.document-row.completed .document-remaining,
+.document-row.completed .document-percent {
+    color: var(--success);
+}
+
+.document-row.completed .document-name {
+    color: var(--success);
+}
+
+
+/* ==========================================
+   Подсказка под таблицей
+   ========================================== */
+
+.tracker-documents .card-footer {
+    padding: var(--spacing-md) var(--spacing-lg);
+}
+
+.tracker-documents .form-hint {
+    margin: 0;
+    line-height: 1.5;
+}
+
+
+/* ==========================================
+   Раздел предметов сезона
+   ========================================== */
+
+.tracker-items {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+
+    min-width: 0;
+}
+
+.tracker-section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.tracker-section-header h2 {
+    margin: 0;
+
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.tracker-section-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+
+/* ==========================================
+   Карточка страницы сезона
+   ========================================== */
+
+.tracker-page-card {
+    overflow: hidden;
+
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+}
+
+.tracker-page-card:hover {
+    border-color: var(--border-strong);
+}
+
+.tracker-page-card[open] {
+    border-color: var(--accent);
+}
+
+
+/* Заголовок страницы */
+
+.tracker-page-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    padding: 18px var(--spacing-lg);
+
+    cursor: pointer;
+    user-select: none;
+    list-style: none;
+
+    transition: background-color var(--transition);
+}
+
+.tracker-page-summary::-webkit-details-marker {
+    display: none;
+}
+
+.tracker-page-summary:hover {
+    background: var(--surface-hover);
+}
+
+.tracker-page-summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+
+/* Стрелка раскрытия страницы */
+
+.tracker-page-summary::before {
+    content: "";
+
+    flex-shrink: 0;
+
+    width: 8px;
+    height: 8px;
+
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+
+    transform: rotate(-45deg);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.tracker-page-card[open] > .tracker-page-summary::before {
+    transform: rotate(45deg);
+    border-color: var(--accent);
+}
+
+.tracker-page-card[open] > .tracker-page-summary {
+    background: var(--surface-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+
+/* Название страницы */
+
+.tracker-page-title {
+    flex: 1;
+
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+
+/* Счётчики страницы */
+
+.tracker-page-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.tracker-page-info .status {
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* Содержимое страницы */
+
+.tracker-page-card > .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+
+/* ==========================================
+   Завершённая страница
+   ========================================== */
+
+.tracker-page-card.completed {
+    border-color: var(--success);
+}
+
+.tracker-page-card.completed > .tracker-page-summary {
+    background: var(--success-background);
+}
+
+.tracker-page-card.completed .tracker-page-title {
+    color: var(--success);
+}
+
+.tracker-page-card.completed > .tracker-page-summary::before {
+    border-color: var(--success);
+}
+
+
+/* ==========================================
+   Управление страницей
+   ========================================== */
+
+.page-controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.page-progress-label {
+    font-size: 14px;
+    font-weight: 500;
+    font-variant-numeric: tabular-nums;
+}
+
+.page-progress {
+    display: block;
+    width: 100%;
+    height: 8px;
+}
+
+
+/* ==========================================
+   Флажки приобретённых предметов
+   ========================================== */
+
+.tracker-checkbox {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    margin: 0;
+
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 500;
+
+    cursor: pointer;
+    user-select: none;
+}
+
+.tracker-checkbox input[type="checkbox"] {
+    flex-shrink: 0;
+
+    width: 20px;
+    height: 20px;
+
+    margin: 0;
+
+    accent-color: var(--success);
+
+    cursor: pointer;
+    touch-action: manipulation;
+}
+
+.tracker-checkbox input[type="checkbox"]:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.tracker-checkbox input[type="checkbox"]:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ==========================================
+   Список предметов
+   ========================================== */
+
+.tracker-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+
+    min-width: 0;
+}
+
+.tracker-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-lg);
+
+    padding: var(--spacing-md);
+
+    background: var(--surface-secondary);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition);
+}
+
+.tracker-item:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-strong);
+}
+
+.tracker-item > .tracker-checkbox {
+    flex: 1;
+    min-width: 0;
+}
+
+.tracker-item-name {
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Приобретённый предмет
+   ========================================== */
+
+.tracker-item.purchased {
+    background: var(--success-background);
+    border-color: var(--success);
+}
+
+.tracker-item.purchased .tracker-item-name {
+    color: var(--text-muted);
+    text-decoration: line-through;
+}
+
+.tracker-item.purchased .tracker-item-cost {
+    opacity: 0.65;
+}
+
+
+/* ==========================================
+   Стоимость предмета
+   ========================================== */
+
+.tracker-item-cost {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+
+    max-width: 65%;
+}
+
+.item-document {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+
+    padding: 5px 10px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-small);
+
+    font-size: 13px;
+}
+
+.item-document-name {
+    color: var(--text-secondary);
+    overflow-wrap: anywhere;
+}
+
+.item-document strong {
+    flex-shrink: 0;
+
+    color: var(--accent-text);
+    font-weight: 600;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   Итоговая стоимость страницы
+   ========================================== */
+
+.page-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+
+    padding-top: var(--spacing-md);
+
+    border-top: 1px solid var(--border);
+
+    font-size: 14px;
+}
+
+.page-total strong {
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   Управление прогрессом
+   ========================================== */
+
+.tracker-settings .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.tracker-settings p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.tracker-settings-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.tracker-settings-actions .button-danger {
+    margin-left: auto;
+}
+
+
+/* ==========================================
+   Пустые состояния
+   ========================================== */
+
+.tracker-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-xl);
+
+    text-align: center;
+}
+
+.tracker-page .empty-state h2 {
+    margin: 0;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.tracker-page .empty-state p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+
+/* ==========================================
+   Адаптация для небольших мониторов
+   ========================================== */
+
+@media (max-width: 1200px) {
+
+    .documents-table th,
+    .documents-table td {
+        padding: 7px var(--spacing-sm);
+    }
+
+    .document-name {
+        min-width: 200px;
+        font-size: 14px;
+    }
+
+    .document-progress-cell {
+        min-width: 140px;
+    }
+
+    .document-progress {
+        gap: var(--spacing-sm);
+    }
+
+    .document-required,
+    .document-spent,
+    .document-remaining {
+        min-width: 70px;
+    }
+
+    .tracker-statistic {
+        padding: var(--spacing-md);
+    }
+
+    .tracker-statistic strong {
+        font-size: 28px;
+    }
+
+}
+
+
+/* ==========================================
+   Адаптация для планшетов
+   ========================================== */
+
+@media (max-width: 960px) {
+
+    .tracker-page {
+        gap: var(--spacing-md);
+    }
+
+    .tracker-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tracker-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .tracker-item-cost {
+        justify-content: flex-start;
+        max-width: 100%;
+        padding-left: 36px;
+    }
+
+    .tracker-settings-actions .button-danger {
+        margin-left: 0;
+    }
+
+}
+
+
+/* ==========================================
+   Мобильная версия
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .tracker-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tracker-page .page-header h1 {
+        font-size: 24px;
+    }
+
+    .tracker-page .card-header h2 {
+        font-size: 16px;
+    }
+
+
+    /* Выбор сезона */
+
+    .season-select-form {
+        width: 100%;
+    }
+
+    .season-select-form .form-control {
+        flex: 1;
+        min-width: 0;
+        min-height: 44px;
+        font-size: 16px;
+    }
+
+    .season-select-form .button {
+        min-height: 44px;
+    }
+
+
+    /* Статистика */
+
+    .tracker-statistics {
+        gap: var(--spacing-sm);
+    }
+
+    .tracker-statistic {
+        padding: var(--spacing-md);
+    }
+
+    .tracker-statistic span {
+        font-size: 13px;
+    }
+
+    .tracker-statistic strong {
+        font-size: 26px;
+    }
+
+
+    /* Прогресс сезона */
+
+    .tracker-progress-percent {
+        font-size: 20px;
+    }
+
+    .tracker-progress-details {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-sm);
+    }
+
+    .tracker-progress-details > span {
+        justify-content: space-between;
+    }
+
+
+    /* Преобразование таблицы в карточки */
+
+    .tracker-documents .table-wrapper {
+        overflow: visible;
+    }
+
+    .documents-table,
+    .documents-table tbody {
+        display: block;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .documents-table thead {
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+
+    .documents-table tbody {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-md);
+
+        padding: var(--spacing-md);
+    }
+
+    .documents-table tbody .document-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--spacing-md);
+
+        padding: var(--spacing-md);
+
+        background: var(--surface-secondary);
+
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+    }
+
+    .documents-table tbody .document-row.completed {
+        background: var(--success-background);
+        border-color: var(--success);
+    }
+
+    .documents-table tbody th,
+    .documents-table tbody td {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-xs);
+
+        min-width: 0;
+        padding: 0;
+
+        border: none;
+        background: none;
+        white-space: normal;
+    }
+
+
+    /* Название документа */
+
+    .documents-table tbody th {
+        grid-column: 1 / -1;
+        align-items: stretch;
+
+        padding-bottom: var(--spacing-md);
+
+        border-bottom: 1px solid var(--border);
+    }
+
+    .document-name {
+        min-width: 0;
+        font-size: 15px;
+    }
+
+
+    /* Подписи значений */
+
+    .documents-table tbody td::before {
+        content: attr(data-label);
+
+        color: var(--text-muted);
+        font-family: var(--font-family);
+        font-size: 12px;
+        font-weight: 400;
+    }
+
+
+    /* Порядок элементов карточки */
+
+    .documents-table .document-required {
+        grid-column: 1;
+        grid-row: 2;
+    }
+
+    .documents-table .document-spent {
+        grid-column: 2;
+        grid-row: 2;
+    }
+
+    .documents-table .document-remaining {
+        grid-column: 3;
+        grid-row: 2;
+    }
+
+    .documents-table td[data-label="В схроне"] {
+        grid-column: 1 / -1;
+        grid-row: 3;
+        gap: var(--spacing-sm);
+    }
+
+    .documents-table .document-progress-cell {
+        grid-column: 1 / -1;
+        grid-row: 4;
+    }
+
+    .document-progress-cell::before {
+        display: none;
+    }
+
+
+    /* Мобильный счётчик */
+
+    .document-counter {
+        display: grid;
+        grid-template-columns: 52px minmax(0, 1fr) 52px;
+        gap: var(--spacing-sm);
+
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .counter-button {
+        width: 52px;
+        height: 48px;
+
+        font-size: 26px;
+    }
+
+    .document-counter .counter-input {
+        width: 100%;
+        height: 48px;
+
+        font-size: 20px;
+    }
+
+    .document-progress {
+        width: 100%;
+    }
+
+    .document-progress .progress {
+        height: 8px;
+    }
+
+    .tracker-documents .card-footer {
+        padding: var(--spacing-md);
+    }
+
+
+    /* Предметы сезона */
+
+    .tracker-section-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .tracker-section-header h2 {
+        font-size: 18px;
+    }
+
+    .tracker-section-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .tracker-section-actions .button {
+        min-height: 42px;
+    }
+
+    .tracker-page-summary {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+
+    .tracker-page-title {
+        font-size: 16px;
+    }
+
+    .tracker-page-info {
+        width: 100%;
+        padding-left: 18px;
+    }
+
+    .tracker-page-card > .card-body {
+        padding: var(--spacing-md);
+    }
+
+    .tracker-checkbox {
+        gap: var(--spacing-sm);
+        font-size: 14px;
+    }
+
+    .tracker-checkbox input[type="checkbox"] {
+        width: 24px;
+        height: 24px;
+    }
+
+    .tracker-item {
+        padding: var(--spacing-md);
+    }
+
+    .tracker-item-cost {
+        padding-left: 0;
+    }
+
+    .item-document {
+        padding: 5px 8px;
+        font-size: 12px;
+    }
+
+
+    /* Управление прогрессом */
+
+    .tracker-settings-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-sm);
+    }
+
+    .tracker-settings-actions .button {
+        width: 100%;
+        min-height: 46px;
+    }
+
+}
+
+
+/* ==========================================
+   Устройства с узким экраном
+   ========================================== */
+
+@media (max-width: 400px) {
+
+    .tracker-statistic {
+        padding: 12px;
+    }
+
+    .tracker-statistic span {
+        font-size: 12px;
+    }
+
+    .tracker-statistic strong {
+        font-size: 24px;
+    }
+
+    .documents-table tbody {
+        padding: var(--spacing-sm);
+        gap: var(--spacing-sm);
+    }
+
+    .documents-table tbody .document-row {
+        gap: var(--spacing-sm);
+        padding: 12px;
+    }
+
+    .document-name {
+        font-size: 14px;
+    }
+
+    .tracker-page-info .status {
+        font-size: 11px;
+    }
+
+    .tracker-section-actions {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+
+/* ==========================================
+   Отключение анимаций по настройкам системы
+   ========================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .tracker-page *,
+    .tracker-page *::before,
+    .tracker-page *::after {
+        transition: none;
+        animation: none;
+    }
+
+}

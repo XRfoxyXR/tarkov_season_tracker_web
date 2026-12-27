@@ -1,0 +1,152 @@
+{% extends "base.html" %}
+
+
+{% block title %}
+Вход — Tarkov Season Tracker
+{% endblock %}
+
+
+{% block styles %}
+
+<link
+    rel="stylesheet"
+    href="{{ url_for('css', path='login.css').path }}"
+>
+
+{% endblock %}
+
+
+{% block content %}
+
+<section
+    class="card login-card"
+    aria-labelledby="login-title"
+>
+
+    <!-- Заголовок карточки -->
+    <header class="login-header">
+
+        <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            aria-hidden="true"
+        >
+
+            <rect
+                x="4"
+                y="10"
+                width="16"
+                height="12"
+                rx="2"
+            />
+
+            <path
+                d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"
+            />
+
+        </svg>
+
+        <h1 id="login-title">
+            Вход для администратора
+        </h1>
+
+    </header>
+
+
+    <!-- Сообщение об ошибке -->
+    {% if error %}
+
+        <p
+            class="notification notification-error"
+            role="alert"
+        >
+            {{ error }}
+        </p>
+
+    {% endif %}
+
+
+    <!-- Форма авторизации -->
+    <form
+        class="login-form"
+        method="post"
+        action="/auth/login"
+    >
+
+        <!-- Защита CSRF -->
+        <input
+            type="hidden"
+            name="csrf_token"
+            value="{{ csrf_token }}"
+        >
+
+
+        <!-- Логин -->
+        <div class="form-group">
+
+            <label for="login">
+                Логин
+            </label>
+
+            <input
+                class="form-control"
+                id="login"
+                name="login"
+                type="text"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                maxlength="64"
+                required
+            >
+
+        </div>
+
+
+        <!-- Пароль -->
+        <div class="form-group">
+
+            <label for="password">
+                Пароль
+            </label>
+
+            <input
+                class="form-control"
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                maxlength="1024"
+                required
+            >
+
+        </div>
+
+
+        <!-- Кнопка авторизации -->
+        <button
+            class="button button-primary full-width"
+            type="submit"
+        >
+            Войти
+        </button>
+
+    </form>
+
+
+    <!-- Возвращение на главную страницу -->
+    <a
+        class="login-back"
+        href="/"
+    >
+        Вернуться к трекеру
+    </a>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,84 @@
+/* ========================================
+   Расположение содержимого
+======================================== */
+
+.main-content {
+    display: grid;
+    place-items: center;
+
+    grid-template-columns: minmax(0, 1fr);
+}
+
+
+/* ========================================
+   Карточка авторизации
+======================================== */
+
+.login-card {
+    display: grid;
+    gap: var(--spacing-lg);
+
+    width: min(100%, 420px);
+
+    padding: clamp(
+        20px,
+        5vw,
+        var(--spacing-xl)
+    );
+
+    box-shadow: var(--shadow-large);
+}
+
+
+/* ========================================
+   Заголовок карточки
+======================================== */
+
+.login-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.login-header svg {
+    flex-shrink: 0;
+
+    color: var(--accent);
+}
+
+.login-header h1 {
+    font-size: clamp(18px, 4vw, 22px);
+}
+
+
+/* ========================================
+   Форма авторизации
+======================================== */
+
+.login-form {
+    display: grid;
+    gap: var(--spacing-md);
+}
+
+.login-form .button {
+    min-height: 44px;
+
+    margin-top: var(--spacing-sm);
+}
+
+
+/* ========================================
+   Возвращение на главную страницу
+======================================== */
+
+.login-back {
+    justify-self: center;
+
+    color: var(--text-secondary);
+}
+
+.login-back:hover,
+.login-back:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+}

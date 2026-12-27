@@ -1,0 +1,923 @@
+/* ==========================================
+   Панель администратора
+   ========================================== */
+
+.admin-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+
+/* ==========================================
+   Заголовок страницы
+   ========================================== */
+
+.admin-page .page-header {
+    margin-bottom: 0;
+}
+
+.admin-page .page-header h1 {
+    margin-bottom: var(--spacing-xs);
+}
+
+.admin-page .page-header p {
+    margin: 0;
+}
+
+
+/* ==========================================
+   Навигация
+   ========================================== */
+
+.admin-page .tabs {
+    margin-bottom: 0;
+    overflow-x: auto;
+}
+
+.admin-page .tab {
+    flex-shrink: 0;
+    white-space: nowrap;
+}
+
+
+/* ==========================================
+   Карточки
+   ========================================== */
+
+.admin-page .card {
+    min-width: 0;
+}
+
+.admin-page .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+}
+
+.admin-page .card-header h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Формы создания и редактирования
+   ========================================== */
+
+.admin-create-form,
+.admin-edit-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.admin-create-form .form-group,
+.admin-edit-form .form-group {
+    flex: 1;
+    min-width: 200px;
+    margin-bottom: 0;
+}
+
+.admin-create-form .form-control,
+.admin-edit-form .form-control {
+    width: 100%;
+}
+
+.admin-create-form .button,
+.admin-edit-form .button {
+    flex-shrink: 0;
+    min-height: 42px;
+}
+
+.admin-create-form + .form-hint {
+    margin-top: var(--spacing-sm);
+    margin-bottom: 0;
+}
+
+
+/* Поле номера страницы */
+
+.admin-create-form input[type="number"],
+.admin-edit-form input[type="number"] {
+    max-width: 180px;
+}
+
+
+/* ==========================================
+   Кнопки управления
+   ========================================== */
+
+.admin-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.admin-actions form {
+    margin: 0;
+}
+
+.admin-actions .button {
+    white-space: nowrap;
+}
+
+.admin-actions .form-hint {
+    margin: 0;
+    max-width: 180px;
+    white-space: normal;
+    font-size: 12px;
+}
+
+
+/* ==========================================
+   Подтверждение удаления
+   ========================================== */
+
+.delete-confirmation {
+    display: block;
+}
+
+.delete-confirmation > summary {
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+}
+
+.delete-confirmation > summary::-webkit-details-marker {
+    display: none;
+}
+
+.delete-confirmation[open] > summary {
+    margin-bottom: var(--spacing-sm);
+}
+
+.delete-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+
+    min-width: 180px;
+    max-width: 280px;
+
+    padding: var(--spacing-md);
+
+    background: var(--danger-background);
+    border: 1px solid var(--danger);
+    border-radius: var(--radius);
+}
+
+.delete-form p {
+    margin: 0;
+    color: var(--text);
+    font-size: 14px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================
+   Таблицы управления
+   ========================================== */
+
+.admin-table {
+    width: 100%;
+}
+
+.admin-table th,
+.admin-table td {
+    vertical-align: middle;
+}
+
+.admin-table th {
+    white-space: nowrap;
+}
+
+.admin-table td:last-child {
+    width: 1%;
+    white-space: nowrap;
+}
+
+.admin-table .form-control {
+    width: 100%;
+    min-width: 220px;
+}
+
+.admin-table .admin-actions {
+    flex-wrap: nowrap;
+}
+
+.admin-table form {
+    margin: 0;
+}
+
+
+/* ==========================================
+   Статистика сезона
+   ========================================== */
+
+.admin-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--spacing-md);
+}
+
+.admin-statistic {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: var(--spacing-sm);
+
+    padding: var(--spacing-lg);
+}
+
+.admin-statistic span {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+.admin-statistic strong {
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.2;
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ==========================================
+   Сводная таблица сезона
+   ========================================== */
+
+.season-summary {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.season-summary th,
+.season-summary td {
+    vertical-align: middle;
+}
+
+.season-summary thead th {
+    white-space: nowrap;
+}
+
+.season-summary tbody th {
+    min-width: 260px;
+
+    color: var(--text);
+    font-weight: 500;
+    text-align: left;
+}
+
+.season-summary td {
+    min-width: 64px;
+
+    font-family: var(--font-monospace);
+    font-variant-numeric: tabular-nums;
+}
+
+.season-summary th:last-child,
+.season-summary td:last-child {
+    border-left: 1px solid var(--border-strong);
+    background: var(--accent-background);
+}
+
+.season-summary tfoot th,
+.season-summary tfoot td {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+
+    background: var(--surface-secondary);
+    border-top: 1px solid var(--border-strong);
+
+    font-weight: 600;
+}
+
+.season-summary tfoot th {
+    text-align: left;
+}
+
+
+/* Закрепление первого столбца при прокрутке */
+
+.season-summary th:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.season-summary thead th:first-child,
+.season-summary tfoot th:first-child {
+    background: var(--surface-secondary);
+}
+
+.season-summary tbody tr:hover th:first-child {
+    background: var(--surface-hover);
+}
+
+
+/* ==========================================
+   Страницы сезона
+   ========================================== */
+
+.admin-pages {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+    min-width: 0;
+}
+
+.admin-page-card {
+    overflow: hidden;
+
+    transition:
+        border-color var(--transition),
+        background-color var(--transition);
+}
+
+.admin-page-card:hover {
+    border-color: var(--border-strong);
+}
+
+.admin-page-card[open] {
+    border-color: var(--accent);
+}
+
+
+/* Заголовок раскрывающейся страницы */
+
+.admin-page-summary {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-lg);
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    transition: background-color var(--transition);
+}
+
+.admin-page-summary::-webkit-details-marker {
+    display: none;
+}
+
+.admin-page-summary:hover {
+    background: var(--surface-hover);
+}
+
+.admin-page-summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -3px;
+}
+
+
+/* Стрелка раскрытия */
+
+.admin-page-summary::before {
+    content: "";
+
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-right: 2px solid var(--text-muted);
+    border-bottom: 2px solid var(--text-muted);
+
+    transform: rotate(-45deg);
+
+    transition:
+        transform var(--transition),
+        border-color var(--transition);
+}
+
+.admin-page-card[open] > .admin-page-summary::before {
+    border-color: var(--accent);
+    transform: rotate(45deg);
+}
+
+.admin-page-card[open] > .admin-page-summary {
+    background: var(--surface-secondary);
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-page-title {
+    flex: 1;
+
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.admin-page-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+
+/* Содержимое страницы */
+
+.admin-page-card > .card-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    min-width: 0;
+}
+
+.admin-page-card .form-hint {
+    margin: 0;
+}
+
+
+/* ==========================================
+   Настройки страницы
+   ========================================== */
+
+.admin-page-settings {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+
+    padding-bottom: var(--spacing-lg);
+
+    border-bottom: 1px solid var(--border);
+}
+
+.admin-page-settings .admin-edit-form {
+    flex: 1;
+}
+
+.admin-page-settings .form-group {
+    flex: 0 1 180px;
+    min-width: 120px;
+}
+
+
+/* ==========================================
+   Таблица стоимости предметов
+   ========================================== */
+
+.item-cost-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.item-cost-table th,
+.item-cost-table td {
+    padding: var(--spacing-sm);
+    vertical-align: middle;
+}
+
+.item-cost-table thead th {
+    min-width: 110px;
+    max-width: 150px;
+
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.4;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.item-cost-table thead th:first-child {
+    min-width: 220px;
+    text-align: left;
+}
+
+.item-cost-table thead th:last-child {
+    min-width: 160px;
+}
+
+.item-cost-table tbody td {
+    font-variant-numeric: tabular-nums;
+}
+
+.item-cost-table tbody td:first-child {
+    min-width: 220px;
+    max-width: 300px;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.item-cost-table tbody td:last-child {
+    min-width: 160px;
+}
+
+
+/* Закрепление названия предмета */
+
+.item-cost-table th:first-child,
+.item-cost-table td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+}
+
+.item-cost-table thead th:first-child,
+.item-cost-table tfoot th:first-child {
+    background: var(--surface-secondary);
+}
+
+.item-cost-table tbody tr:hover td:first-child {
+    background: var(--surface-hover);
+}
+
+
+/* Подсветка редактируемой строки */
+
+.item-cost-table tbody tr:focus-within td {
+    background: var(--surface-hover);
+}
+
+
+/* Итоговая стоимость страницы */
+
+.item-cost-table tfoot th,
+.item-cost-table tfoot td {
+    padding-top: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+
+    background: var(--surface-secondary);
+    border-top: 1px solid var(--border-strong);
+
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+.item-cost-table tfoot th {
+    text-align: left;
+}
+
+
+/* ==========================================
+   Поля количества документов
+   ========================================== */
+
+.cost-input {
+    display: block;
+
+    width: 100%;
+    min-width: 72px;
+    max-width: 100px;
+
+    margin: 0 auto;
+    padding: 8px 6px;
+
+    text-align: center;
+    font-family: var(--font-monospace);
+    font-size: 15px;
+    font-variant-numeric: tabular-nums;
+
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+
+/* Убираем стандартные стрелки браузера */
+
+.cost-input::-webkit-inner-spin-button,
+.cost-input::-webkit-outer-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+}
+
+.cost-input:focus {
+    border-color: var(--accent);
+    background: var(--accent-background);
+}
+
+.cost-input:invalid {
+    border-color: var(--danger);
+}
+
+
+/* ==========================================
+   Редактирование названия предмета
+   ========================================== */
+
+.item-name {
+    display: block;
+
+    margin-bottom: var(--spacing-xs);
+
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 500;
+
+    overflow-wrap: anywhere;
+}
+
+.item-edit > summary {
+    display: inline-flex;
+    align-items: center;
+
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+
+    font-size: 12px;
+}
+
+.item-edit > summary::-webkit-details-marker {
+    display: none;
+}
+
+.item-edit > summary:hover {
+    text-decoration: underline;
+}
+
+.item-edit-form {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--spacing-sm);
+
+    margin-top: var(--spacing-sm);
+}
+
+.item-edit-form .form-control {
+    width: 100%;
+    min-width: 180px;
+}
+
+
+/* ==========================================
+   Пустые состояния
+   ========================================== */
+
+.admin-page .empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-md);
+
+    padding: var(--spacing-xl);
+
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.admin-page .empty-state p {
+    margin: 0;
+}
+
+/* ==========================================
+   Несохранённые изменения
+   ========================================== */
+
+.admin-page .input-modified {
+    border-color: var(--warning);
+    background: var(--warning-background);
+}
+
+.admin-page .input-modified:focus {
+    border-color: var(--accent);
+}
+
+.admin-page .row-modified > td:first-child {
+    box-shadow: inset 3px 0 0 var(--warning);
+}
+
+
+/* ==========================================
+   Стоимость предмета
+   ========================================== */
+
+.item-total {
+    font-weight: 600;
+}
+
+
+/* ==========================================
+   Отправка формы
+   ========================================== */
+
+.admin-page .button.is-submitting {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* ==========================================
+   Адаптация для небольших экранов
+   ========================================== */
+
+@media (max-width: 1100px) {
+
+    .admin-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-statistic {
+        padding: var(--spacing-md);
+    }
+
+    .admin-statistic strong {
+        font-size: 26px;
+    }
+
+    .season-summary tbody th {
+        min-width: 220px;
+    }
+
+    .item-cost-table thead th:first-child,
+    .item-cost-table tbody td:first-child {
+        min-width: 180px;
+    }
+
+}
+
+
+/* ==========================================
+   Адаптация для мобильных устройств
+   ========================================== */
+
+@media (max-width: 768px) {
+
+    .admin-page {
+        gap: var(--spacing-md);
+    }
+
+    .admin-page .page-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-md);
+    }
+
+    .admin-page .page-actions {
+        width: 100%;
+    }
+
+    .admin-page .page-actions .button {
+        width: 100%;
+    }
+
+    .admin-page .card-header h2 {
+        font-size: 16px;
+    }
+
+    .admin-create-form,
+    .admin-edit-form {
+        flex-direction: column;
+        align-items: stretch;
+        gap: var(--spacing-md);
+    }
+
+    .admin-create-form .form-group,
+    .admin-edit-form .form-group {
+        flex: auto;
+        width: 100%;
+        min-width: 0;
+    }
+
+    .admin-create-form .button,
+    .admin-edit-form .button {
+        width: 100%;
+        min-height: 44px;
+    }
+
+    .admin-create-form input[type="number"],
+    .admin-edit-form input[type="number"] {
+        max-width: none;
+    }
+
+    .admin-page-settings {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .admin-page-settings .form-group {
+        flex: auto;
+    }
+
+    .admin-page-summary {
+        flex-wrap: wrap;
+        gap: var(--spacing-sm);
+        padding: var(--spacing-md);
+    }
+
+    .admin-page-title {
+        font-size: 16px;
+    }
+
+    .admin-page-info {
+        width: 100%;
+        padding-left: 18px;
+    }
+
+    .admin-page-card > .card-body {
+        gap: var(--spacing-md);
+        padding: var(--spacing-md);
+    }
+
+    .admin-table .form-control {
+        min-width: 180px;
+    }
+
+    .season-summary tbody th {
+        min-width: 160px;
+        max-width: 180px;
+
+        font-size: 13px;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .season-summary td {
+        min-width: 54px;
+    }
+
+    .item-cost-table thead th {
+        min-width: 100px;
+        font-size: 12px;
+    }
+
+    .item-cost-table thead th:first-child,
+    .item-cost-table tbody td:first-child {
+        min-width: 150px;
+        max-width: 150px;
+    }
+
+    .item-edit-form .form-control {
+        min-width: 0;
+    }
+
+    .item-edit-form .button {
+        width: 100%;
+        white-space: normal;
+    }
+
+    .cost-input {
+        min-height: 42px;
+        font-size: 16px;
+    }
+
+}
+
+
+/* ==========================================
+   Адаптация для узких экранов
+   ========================================== */
+
+@media (max-width: 480px) {
+
+    .admin-statistics {
+        gap: var(--spacing-sm);
+    }
+
+    .admin-statistic {
+        padding: var(--spacing-md);
+    }
+
+    .admin-statistic span {
+        font-size: 12px;
+    }
+
+    .admin-statistic strong {
+        font-size: 24px;
+    }
+
+    .admin-page .empty-state {
+        padding: var(--spacing-lg) var(--spacing-md);
+    }
+
+    .admin-page-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .item-cost-table th:first-child,
+    .item-cost-table td:first-child {
+        position: static;
+    }
+
+    .season-summary tbody th {
+        min-width: 135px;
+        max-width: 135px;
+    }
+
+}

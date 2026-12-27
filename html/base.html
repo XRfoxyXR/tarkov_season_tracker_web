@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1"
+    >
+
+    <title>
+        {% block title %}Tarkov Season Tracker{% endblock %}
+    </title>
+
+    <!-- Применение сохранённой темы до отображения страницы -->
+    <script src="{{ url_for('js', path='base.js').path }}"></script>
+
+    <!-- Общие стили -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('css', path='base.css').path }}"
+    >
+
+    <!-- Дополнительные стили страниц -->
+    {% block styles %}{% endblock %}
+
+</head>
+
+<body>
+
+    <!-- Шапка сайта -->
+    <header class="topbar">
+
+        <div class="topbar-inner">
+
+            <!-- Название проекта -->
+            <a href="/" class="topbar-brand">
+
+                <span class="topbar-title">
+                    Tarkov Season Tracker
+                </span>
+
+            </a>
+
+            <!-- Панель управления -->
+            <nav
+                class="topbar-actions"
+                aria-label="Навигация"
+            >
+
+                <!-- Переключение темы -->
+                <button
+                    type="button"
+                    class="button button-ghost button-icon"
+                    id="theme-toggle"
+                    aria-label="Сменить тему"
+                    hidden
+                >
+
+                    <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        aria-hidden="true"
+                    >
+
+                        <circle
+                            cx="12"
+                            cy="12"
+                            r="9"
+                        />
+
+                        <path
+                            d="M12 3a9 9 0 0 0 0 18Z"
+                            fill="currentColor"
+                        />
+
+                    </svg>
+
+                </button>
+
+                <!-- Выход из административной панели -->
+                {% if user and csrf_token %}
+
+                    <form
+                        method="post"
+                        action="/auth/logout"
+                    >
+
+                        <input
+                            type="hidden"
+                            name="csrf_token"
+                            value="{{ csrf_token }}"
+                        >
+
+                        <button
+                            type="submit"
+                            class="button button-secondary"
+                        >
+                            Выйти
+                        </button>
+
+                    </form>
+
+                <!-- Возврат на главную страницу -->
+                {% elif request.url.path == "/login" %}
+
+                    <a
+                        href="/"
+                        class="button button-secondary"
+                    >
+                        Трекер
+                    </a>
+
+                <!-- Переход в административную панель -->
+                {% else %}
+
+                    <a
+                        href="/admin"
+                        class="button button-secondary"
+                    >
+                        Управление
+                    </a>
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- Основное содержимое страницы -->
+    <main class="main-content">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+
+    <!-- Подвал сайта -->
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <span>
+                © XRfoxyXR
+            </span>
+
+            <span>
+                Неофициальный трекер Escape from Tarkov
+            </span>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Дополнительные скрипты страниц -->
+    {% block scripts %}{% endblock %}
+
+</body>
+
+</html>
